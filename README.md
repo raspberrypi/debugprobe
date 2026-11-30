@@ -54,6 +54,16 @@ This will build with the configuration for the Pico and call the output program 
 
 Note that if you first ran through the whole sequence to compile for the Debug Probe, then you don't need to start back at the top. You can just go back to the `cmake` step and start from there.
 
+For the Pico or Pico 2 configurations the board-level definitions including the GPIOs used for the UART and SWD connections can be found in `include/board_pico_config.h`.
+
+By default the GPIOs are:
+|Function|GPIO|
+|---|---|
+|SWCLK|2|
+|SWDIO|3|
+|UART_TX|4|
+|UART_RX|5|
+
 ## Building for the Pico 2
 
 If using an existing debugprobe clone:
@@ -69,6 +79,8 @@ cmake -DPICO_BOARD=pico2 ../
 ```
 
 This will build with the configuration for the Pico 2 and call the output program `debugprobe_on_pico2.uf2`.
+
+_(see note above on GPIO allocation and other board-level definitions)_
 
 ## AutoBaud Mode
 
